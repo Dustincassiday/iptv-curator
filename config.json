@@ -287,7 +287,7 @@
   "epg_overrides": {
     "DublinCommunityTelevision.ie": "DCTV.ie",
     "EuronewsEnglish.fr": "Euronews.uk",
-    "France24.fr": "France.24.al",
+    "France24.fr": "FRANCE.24.HD.uk",
     "SkyNews.ie": "Sky.News.ie",
     "AnimalPlanet.in": "Animal.Planet.HD.English.in",
     "ArirangRadio.kr": "Arirang.Radio.kr",
@@ -324,7 +324,11 @@
     "TLC.in": "TLC.HD.English.in",
     "TOIGlobal.in": "TOI.Global.in",
     "Travelxp.in": "Travelxp.HD.in",
-    "WION.in": "Wion.in"
+    "WION.in": "Wion.in",
+    "TheYoungTurks.us": "TYT.The.Young.Turks.us2",
+    "FreeSpeechTV.us": "Free.Speech.TV.us2",
+    "VICETV.us": "Vice.HD.us2",
+    "DW.de": "DW.HD.ca2"
   },
   "custom_channels": [
     {
@@ -807,6 +811,19 @@
       "logo": "https://i.imgur.com/fK9e7R4.png",
       "user_agent": "",
       "referrer": ""
+    },
+    {
+      "id": "AlJazeeraEnglish.qa",
+      "name": "Al Jazeera English",
+      "country": "EU",
+      "country_label": "EU",
+      "category": "News & Documentaries",
+      "group": "EU | News & Documentaries",
+      "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+      "epg_id": "Al.Jazeera.HD.uk",
+      "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
+      "user_agent": "",
+      "referrer": ""
     }
   ],
   "stream_overrides": {
@@ -835,7 +852,12 @@
     "FightNetwork.ca": "https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8",
     "NHKWorldJapan.jp": "https://cdn.pishow.tv/ott/live/455/master.m3u8",
     "Travelxp.in": "http://88.212.7.14/live/travel_xp_4k/index.m3u8",
-    "EuronewsEnglish.fr": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8"
+    "EuronewsEnglish.fr": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
+    "TheYoungTurks.us": "https://tyt-samsungus.amagi.tv/playlist.m3u8",
+    "FreeSpeechTV.us": "https://na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8",
+    "DW.de": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+    "France24.fr": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+    "VICETV.us": "https://d1ocru52bkg5e9.cloudfront.net/VICE.m3u8"
   },
   "english_eu_countries": [
     "IE",
