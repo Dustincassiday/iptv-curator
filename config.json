@@ -858,7 +858,7 @@
     "DW.de": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
     "France24.fr": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
     "VICETV.us": "https://d1ocru52bkg5e9.cloudfront.net/VICE.m3u8",
-    "BloombergTV.us": "https://d8975dc3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9CbG9vbWJlcmdUVlBsdXNfSExT/playlist.m3u8"
+    "BloombergTV.us": "https://bloomberg.com/media-manifest/streams/us.m3u8"
   },
   "english_eu_countries": [
     "IE",
