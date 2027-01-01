@@ -68,6 +68,43 @@ def load_json_url(url: str, cache_dir: Path, ttl_hours: float, refresh: bool = F
         return json.load(f)
 
 
+def parse_m3u_entries(path: Path) -> list[dict[str, str]]:
+    """Parse an M3U/M3U8 file into a list of channel dicts."""
+    entries: list[dict[str, str]] = []
+    cur: dict[str, str] | None = None
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith("#EXTINF:"):
+                m_id = re.search(r'tvg-id="([^"]*)"', line)
+                m_name = re.search(r'tvg-name="([^"]*)"', line)
+                m_logo = re.search(r'tvg-logo="([^"]*)"', line)
+                m_grp = re.search(r'group-title="([^"]*)"', line)
+                m_disp = re.search(r",(.*)$", line)
+                name = (m_disp.group(1) if m_disp else "").strip() or (m_name.group(1) if m_name else "").strip()
+                # Strip Free-TV status symbols like Ⓢ Ⓣ Ⓨ
+                name = re.sub(r"\s*[ⓈⓉⓎⓍ]+\s*$", "", name).strip()
+                cur = {
+                    "tvg_id": m_id.group(1).strip() if m_id else "",
+                    "name": name,
+                    "logo": m_logo.group(1).strip() if m_logo else "",
+                    "source_group": m_grp.group(1).strip() if m_grp else "",
+                    "user_agent": "",
+                    "referrer": "",
+                }
+            elif line.startswith("#EXTVLCOPT:http-user-agent=") and cur is not None:
+                cur["user_agent"] = line.split("=", 1)[1].strip()
+            elif line.startswith("#EXTVLCOPT:http-referrer=") and cur is not None:
+                cur["referrer"] = line.split("=", 1)[1].strip()
+            elif line.startswith(("http://", "https://")) and cur is not None:
+                cur["url"] = line
+                entries.append(cur)
+                cur = None
+    return entries
+
+
 # ---------------------------------------------------------------------------
 # Normalization & Matching helpers
 # ---------------------------------------------------------------------------
@@ -176,10 +213,7 @@ def index_epg_channels(epg_files: list[tuple[dict[str, Any], Path]]) -> dict[str
                                         aggr_by_country[c].setdefault(n2, ch_id)
                         elem.clear()
                     elif elem.tag == "programme":
-                        # Channels always appear before programmes in XMLTV;
-                        # stop scanning early to save time!
                         elem.clear()
-                        break
         except Exception as e:
             print(f"  [warn] Failed to index EPG {src_name} ({path}): {e}")
             continue
@@ -265,7 +299,6 @@ def build_pruned_xmltv(
                             elem.clear()
                         elif elem.tag == "programme":
                             elem.clear()
-                            break
             except Exception as e:
                 print(f"  [warn] EPG channel pass failed for {src_cfg['name']}: {e}")
 
@@ -537,6 +570,66 @@ def main() -> int:
             "is_custom": True,
         })
 
+    # Add channels from any extra M3U sources (e.g. Roku Channel, Free-TV) with deduplication
+    existing_keys = {(c["country_label"], normalize_name(c["name"])) for c in candidates}
+    for m3u_src in cfg.get("extra_m3u_sources", []):
+        src_name = m3u_src.get("name", "ExtraM3U")
+        try:
+            m3u_path = fetch_url(m3u_src["url"], cache_dir, ttl_hours, refresh=args.refresh, timeout=30)
+            entries = parse_m3u_entries(m3u_path)
+        except Exception as e:
+            print(f"  [warn] Could not load extra M3U {src_name}: {e}")
+            continue
+        src_country = m3u_src.get("country", "US")
+        src_label = m3u_src.get("country_label", country_labels.get(src_country, src_country))
+        cat_map = {k.lower(): v for k, v in (m3u_src.get("category_map") or {}).items()}
+        skip_grps = {g.lower() for g in (m3u_src.get("skip_groups") or [])}
+        default_cat = m3u_src.get("default_category")
+        skip_url_pats = ("youtube.com", "youtu.be", "twitch.tv")
+        added_n = 0
+        for e in entries:
+            url_l = e["url"].lower()
+            if any(p in url_l for p in skip_url_pats) or any(sub in url_l for sub in skip_stream_substrings):
+                continue
+            name = e["name"]
+            if not name or any(pat.search(name) for pat in exclude_patterns):
+                continue
+            sgrp = e["source_group"].lower()
+            if sgrp in skip_grps:
+                continue
+            mapped_cat = cat_map.get(sgrp, default_cat)
+            if not mapped_cat:
+                continue
+            dedup_key = (src_label, normalize_name(name))
+            if dedup_key in existing_keys:
+                continue
+            existing_keys.add(dedup_key)
+            group_title = cfg.get("group_format", "{country} | {category}").format(
+                country=src_label,
+                category=mapped_cat,
+            )
+            candidates.append({
+                "id": e["tvg_id"] or f"{normalize_name(src_name)}_{normalize_name(name)}",
+                "name": name,
+                "alt_names": [],
+                "country": src_country,
+                "country_label": src_label,
+                "category": mapped_cat,
+                "group": group_title,
+                "logo": e["logo"],
+                "url": e["url"],
+                "quality": "1080p",
+                "quality_rank": 1080,
+                "user_agent": e["user_agent"],
+                "referrer": e["referrer"],
+                "all_streams": [{"url": e["url"], "user_agent": e["user_agent"], "referrer": e["referrer"]}],
+                "epg_id": None,
+                "is_extra_m3u": True,
+                "allow_without_epg": bool(m3u_src.get("allow_without_epg", False)),
+            })
+            added_n += 1
+        print(f"  [m3u] Added {added_n} unique channels from {src_name}")
+
     print(f"  Matched {len(candidates):,} candidate channels before EPG/liveness curation.")
 
     # 3) Download & index EPG sources
@@ -563,9 +656,9 @@ def main() -> int:
             if not ch["logo"] and ch["epg_id"] and ch["epg_id"] in epg_index["meta"]:
                 ch["logo"] = epg_index["meta"][ch["epg_id"]].get("icon", "")
 
-    # Optional: filter to only channels with EPG (always keep explicit custom_channels)
+    # Optional: filter to only channels with EPG (always keep explicit custom_channels or allow_without_epg)
     if cfg.get("only_with_epg") and not args.skip_epg:
-        candidates = [c for c in candidates if c.get("epg_id") or c.get("is_custom")]
+        candidates = [c for c in candidates if c.get("epg_id") or c.get("is_custom") or c.get("allow_without_epg")]
 
     # Group, sort (prefer EPG match + higher quality + alphabetical), and cap per group
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)

@@ -67,7 +67,7 @@
   },
   "group_format": "{country} | {category}",
   "exclude_nsfw": true,
-  "max_channels_per_group": 50,
+  "max_channels_per_group": 120,
   "prefer_with_epg": true,
   "only_with_epg": true,
   "iptv_org_api": {
@@ -164,6 +164,11 @@
       "name": "PLEX1",
       "countries": [],
       "url": "https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz"
+    },
+    {
+      "name": "ROKU1",
+      "countries": [],
+      "url": "https://github.com/matthuisman/i.mjh.nz/raw/master/Roku/all.xml.gz"
     }
   ],
   "cache_ttl_hours": 6,
@@ -919,5 +924,60 @@
   "skip_stream_substrings": [
     "pluto.tv",
     "jmp2.uk/plu-"
+  ],
+  "extra_m3u_sources": [
+    {
+      "name": "The Roku Channel",
+      "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/roku_all.m3u",
+      "country": "US",
+      "country_label": "US",
+      "skip_groups": [
+        "Shopping",
+        "Faith & Family",
+        "Spanish",
+        "En Espa\u00f1ol"
+      ],
+      "category_map": {
+        "News": "News & Documentaries",
+        "Documentary": "News & Documentaries",
+        "Bus./Financial": "News & Documentaries",
+        "Environment": "News & Documentaries",
+        "TV & Entertainment": "Movies & Entertainment",
+        "Movies": "Movies & Entertainment",
+        "Comedy": "Movies & Entertainment",
+        "Crime": "Movies & Entertainment",
+        "Crime Drama": "Movies & Entertainment",
+        "Game Show": "Movies & Entertainment",
+        "Romance": "Movies & Entertainment",
+        "Auction": "Movies & Entertainment",
+        "Sports": "Sports",
+        "Auto & Motorsports": "Sports",
+        "3X3 Basketball": "Sports",
+        "Bowling": "Sports",
+        "Card Games": "Sports",
+        "Music": "Music",
+        "Animated": "Kids & Family",
+        "Anime": "Kids & Family",
+        "Children-Music": "Kids & Family",
+        "Kids & Family": "Kids & Family",
+        "Animals": "Culture & Lifestyle",
+        "Cooking": "Culture & Lifestyle",
+        "Educational": "Culture & Lifestyle",
+        "Health": "Culture & Lifestyle",
+        "Art": "Culture & Lifestyle",
+        "Gaming & Tech": "Culture & Lifestyle",
+        "Home & Design": "Culture & Lifestyle",
+        "Travel": "Travel & Outdoor",
+        "Outdoors": "Travel & Outdoor"
+      },
+      "default_category": "Movies & Entertainment"
+    },
+    {
+      "name": "Free-TV Albania",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_albania.m3u8",
+      "country": "AL",
+      "country_label": "AL",
+      "default_category": "News & Documentaries"
+    }
   ]
 }
