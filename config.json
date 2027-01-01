@@ -159,6 +159,11 @@
         "ASIA"
       ],
       "url": "https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz"
+    },
+    {
+      "name": "PLEX1",
+      "countries": [],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz"
     }
   ],
   "cache_ttl_hours": 6,
@@ -261,6 +266,7 @@
     "TNT.us",
     "TUDN.us",
     "TastemadeTravel.us",
+    "TheYoungTurks.us",
     "TimesNow.in",
     "UDrama.uk",
     "USANetwork.us",
@@ -325,7 +331,6 @@
     "TOIGlobal.in": "TOI.Global.in",
     "Travelxp.in": "Travelxp.HD.in",
     "WION.in": "Wion.in",
-    "TheYoungTurks.us": "TYT.The.Young.Turks.us2",
     "FreeSpeechTV.us": "Free.Speech.TV.us2",
     "VICETV.us": "Vice.HD.us2",
     "DW.de": "DW.HD.ca2"
@@ -807,7 +812,7 @@
       "category": "Movies & Entertainment",
       "group": "US | Movies & Entertainment",
       "url": "https://failarmy-international-gb.samsung.wurl.tv/playlist.m3u8",
-      "epg_id": null,
+      "epg_id": "plex.tv.FailArmy.plex",
       "logo": "https://i.imgur.com/fK9e7R4.png",
       "user_agent": "",
       "referrer": ""
@@ -822,6 +827,19 @@
       "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
       "epg_id": "Al.Jazeera.HD.uk",
       "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
+      "user_agent": "",
+      "referrer": ""
+    },
+    {
+      "id": "TheYoungTurks.us",
+      "name": "The Young Turks",
+      "country": "US",
+      "country_label": "US",
+      "category": "News & Documentaries",
+      "group": "US | News & Documentaries",
+      "url": "https://tyt-samsungus.amagi.tv/playlist.m3u8",
+      "epg_id": null,
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/TYT_Network_logo.svg/512px-TYT_Network_logo.svg.png",
       "user_agent": "",
       "referrer": ""
     }
