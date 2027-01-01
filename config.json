@@ -283,20 +283,12 @@
     "religious"
   ],
   "epg_overrides": {
-    "Boomerang.fr": "Boomerang.us2",
-    "CuriosityNOW.de": "Curiosity.NOW.us2",
     "DublinCommunityTelevision.ie": "DCTV.ie",
-    "ducktv.sk": "DUCKTV.us2",
     "EuronewsEnglish.fr": "Euronews.uk",
     "France24.fr": "France.24.al",
-    "GrjngoWesternMovies.de": "Grjngo.-.Western.Movies.us2",
-    "H2.bg": "HISTORY.2.ca2",
-    "InvestigationDiscovery.hu": "Investigation.Discovery.ca2",
-    "NationalGeographic.bg": "National.Geographic.ie",
     "SkyNews.ie": "Sky.News.ie",
     "AnimalPlanet.in": "Animal.Planet.HD.English.in",
     "ArirangRadio.kr": "Arirang.Radio.kr",
-    "CartoonNetwork.pk": "Cartoon.Network.ie",
     "CGTN.cn": "CGTN.sg",
     "CGTNDocumentary.cn": "CGTN-Documentary.sg",
     "CNA.sg": "CNA.(HD).sg",
@@ -319,7 +311,6 @@
     "NDTV24x7.in": "NDTV.24x7.uk",
     "NDTVProfit.in": "NDTV.Profit.in",
     "News9Live.in": "News.9.in",
-    "NewsWorld.hk": "News.World.in",
     "NewsX.in": "News.X.in",
     "NewsXWorld.in": "News.X.World.in",
     "NHKWorldJapan.jp": "NHK.World.Japan.in",
@@ -331,8 +322,7 @@
     "TLC.in": "TLC.HD.English.in",
     "TOIGlobal.in": "TOI.Global.in",
     "Travelxp.in": "Travelxp.HD.in",
-    "WION.in": "Wion.in",
-    "ZooMoo.sg": "ZooMoo.us2"
+    "WION.in": "Wion.in"
   },
   "custom_channels": [
     {

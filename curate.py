@@ -226,12 +226,7 @@ def match_epg_id(
         if n2 and len(n2) >= 3 and n2 in aggr_country:
             return aggr_country[n2]
 
-    # 4. Exact normalized name match across all loaded EPGs
-    for name in candidate_names:
-        n1 = normalize_name(name, aggressive=False)
-        if n1 and len(n1) >= 4 and n1 in norm_global:
-            return norm_global[n1]
-
+    # Do NOT fall back across unrelated countries (prevents e.g. AL News 24 -> India News 24)
     return None
 
 
