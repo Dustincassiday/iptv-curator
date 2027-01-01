@@ -71,7 +71,7 @@
   },
   "group_format": "{country} | {category}",
   "exclude_nsfw": true,
-  "max_channels_per_group": 120,
+  "max_channels_per_group": 200,
   "prefer_with_epg": true,
   "only_with_epg": true,
   "iptv_org_api": {
@@ -166,12 +166,16 @@
     },
     {
       "name": "PLEX1",
-      "countries": [],
+      "countries": [
+        "US"
+      ],
       "url": "https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz"
     },
     {
       "name": "ROKU1",
-      "countries": [],
+      "countries": [
+        "US"
+      ],
       "url": "https://github.com/matthuisman/i.mjh.nz/raw/master/Roku/all.xml.gz"
     }
   ],
@@ -1016,6 +1020,77 @@
       "country": "AL",
       "country_label": "AL",
       "default_category": "Albania"
+    },
+    {
+      "name": "Xumo",
+      "url": "https://www.apsattv.com/xumo.m3u",
+      "country": "US",
+      "country_label": "US",
+      "skip_groups": [
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Local News",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Latino",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Faith & Family",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Shopping"
+      ],
+      "category_map": {
+        "XUMO\ud83c\uddfa\ud83c\uddf8: News": "News",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: History & Learning": "Documentaries & Science",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Movies": "Movies",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Horror & Sci-Fi": "Movies",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Westerns & Country": "Movies",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Comedy": "Comedy & Game Shows",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Game Shows": "Comedy & Game Shows",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Crime TV": "Crime & Mystery",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Action & Drama": "Drama & Entertainment",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Reality TV": "Drama & Entertainment",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Classic TV": "Drama & Entertainment",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Daytime TV": "Drama & Entertainment",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Black Voices. Black Stories.": "Drama & Entertainment",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Sports": "Sports",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Combat Sports": "Sports",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Automotive": "Sports",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Food": "Lifestyle, Food & Travel",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Home & Design": "Lifestyle, Food & Travel",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Travel & Lifestyle": "Lifestyle, Food & Travel",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Animals & Nature": "Lifestyle, Food & Travel",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Kids": "Kids & Family",
+        "XUMO\ud83c\uddfa\ud83c\uddf8: Music & Radio": "Music"
+      }
+    },
+    {
+      "name": "LocalNow",
+      "url": "https://www.apsattv.com/localnow.m3u",
+      "country": "US",
+      "country_label": "US",
+      "skip_groups": [
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: More Cities",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: My City",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: En Espanol",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Family and Faith",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Recommended",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: New On Local Now"
+      ],
+      "category_map": {
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: News And Opinion": "News",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Documentary": "Documentaries & Science",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Movies and TV": "Movies",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Horror and SciFi": "Movies",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Western": "Movies",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Action": "Movies",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Comedy": "Comedy & Game Shows",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Game Shows & Competition": "Comedy & Game Shows",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: True Crime": "Crime & Mystery",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Crime & Drama": "Crime & Mystery",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Entertainment": "Drama & Entertainment",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Reality TV": "Drama & Entertainment",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Classic TV": "Drama & Entertainment",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Sports": "Sports",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Lifestyle": "Lifestyle, Food & Travel",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Nature and Outdoors": "Lifestyle, Food & Travel",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Travel": "Lifestyle, Food & Travel",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Relaxation": "Lifestyle, Food & Travel",
+        "\ud83c\uddfa\ud83c\uddf8 L\u1d0f\u1d04\u1d00\u029fN\u1d0f\u1d21: Music": "Music"
+      }
     }
   ],
   "group_mode": "topic_first",
