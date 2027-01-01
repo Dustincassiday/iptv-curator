@@ -12,7 +12,9 @@
     "UK": "UK",
     "EU": "EU",
     "AL": "AL",
-    "XK": "AL"
+    "XK": "AL",
+    "IN": "IN",
+    "ASIA": "ASIA"
   },
   "include_albanian_language_anywhere": true,
   "categories": {
@@ -109,6 +111,45 @@
         "US"
       ],
       "url": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz"
+    },
+    {
+      "name": "IN1",
+      "countries": [
+        "IN"
+      ],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz"
+    },
+    {
+      "name": "SG1",
+      "countries": [
+        "SG",
+        "ASIA"
+      ],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz"
+    },
+    {
+      "name": "HK1",
+      "countries": [
+        "HK",
+        "ASIA"
+      ],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_HK1.xml.gz"
+    },
+    {
+      "name": "JP1",
+      "countries": [
+        "JP",
+        "ASIA"
+      ],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_JP1.xml.gz"
+    },
+    {
+      "name": "KR1",
+      "countries": [
+        "KR",
+        "ASIA"
+      ],
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz"
     }
   ],
   "cache_ttl_hours": 6,
@@ -119,6 +160,7 @@
     "5STAR.uk",
     "5USA.uk",
     "ABCNewsLive.us",
+    "ANC.ph",
     "AXSTV.us",
     "AlbUKTV.uk",
     "AmericasTestKitchen.us",
@@ -144,7 +186,13 @@
     "DMAX.it",
     "DiscoveryChannel.ro",
     "DiscoveryFamily.us",
+    "DisneyChannel.jp",
     "DisneyChannel.us",
+    "DisneyInternationalHD.in",
+    "EBSPlus2.kr",
+    "ETNow.in",
+    "ETNowSwadesh.in",
+    "EuronewsEnglish.fr",
     "Film4.uk",
     "FoodNetwork.ro",
     "FoxDeportes.us",
@@ -156,12 +204,14 @@
     "IciRadioCanadaTele.ca",
     "InvestigationDiscovery.us",
     "IuniorTV.it",
+    "KBSWorld.kr",
     "Laff.us",
     "MTV.de",
     "MTV.it",
     "MagellanTVNow.us",
     "MarqueeSportsNetwork.us",
     "More4.uk",
+    "MoviesNow.in",
     "NationalGeographic.ro",
     "News12Bronx.us",
     "News12Brooklyn.us",
@@ -177,9 +227,13 @@
     "NickJr.it",
     "NickJr.ro",
     "NickJr.us",
+    "NickelodeonAsia.sg",
     "Nicktoons.ro",
     "One.mt",
+    "PBO.ph",
+    "PremierSports.ph",
     "PremierSports1.ie",
+    "PremierSports2.ph",
     "PrimeAsiaTV.ca",
     "PureFlixTV.us",
     "RFDTV.us",
@@ -197,6 +251,7 @@
     "TNT.us",
     "TUDN.us",
     "TastemadeTravel.us",
+    "TimesNow.in",
     "UDrama.uk",
     "USANetwork.us",
     "UnivisionTlnovelas.us",
@@ -230,7 +285,46 @@
     "H2.bg": "HISTORY.2.ca2",
     "InvestigationDiscovery.hu": "Investigation.Discovery.ca2",
     "NationalGeographic.bg": "National.Geographic.ie",
-    "SkyNews.ie": "Sky.News.ie"
+    "SkyNews.ie": "Sky.News.ie",
+    "AnimalPlanet.in": "Animal.Planet.HD.English.in",
+    "ArirangRadio.kr": "Arirang.Radio.kr",
+    "CartoonNetwork.pk": "Cartoon.Network.ie",
+    "CGTN.cn": "CGTN.sg",
+    "CGTNDocumentary.cn": "CGTN-Documentary.sg",
+    "CNA.sg": "CNA.(HD).sg",
+    "CNAInternational.sg": "Channel.News.Asia.International.in",
+    "CNNNews18.in": "CNN.NEWS18.in",
+    "DDIndia.in": "DD.India.in",
+    "DDSports.in": "DD.Sports.in",
+    "DiscoveryChannel.in": "Discovery.English.in",
+    "DiscoveryScience.in": "Discovery.Science.English.in",
+    "DocuBayTV.in": "DocuBay.in",
+    "EBSEnglish.kr": "EBS.English.kr",
+    "EpicKids.in": "Epic.Kids.in",
+    "EpicTV.in": "EPIC.TV.in",
+    "IndiaAhead.in": "India.Ahead.in",
+    "IndiaToday.in": "India.Today.in",
+    "InvestigationDiscovery.in": "Investigation.Discovery.HD.English.in",
+    "MirrorNow.in": "Mirror.Now.in",
+    "MTV.in": "MTV.in",
+    "NDTV.in": "NDTV.in",
+    "NDTV24x7.in": "NDTV.24x7.uk",
+    "NDTVProfit.in": "NDTV.Profit.in",
+    "News9Live.in": "News.9.in",
+    "NewsWorld.hk": "News.World.in",
+    "NewsX.in": "News.X.in",
+    "NewsXWorld.in": "News.X.World.in",
+    "NHKWorldJapan.jp": "NHK.World.Japan.in",
+    "NHKWorldPremium.jp": "NHK.World.Premium.sg",
+    "Pearl.hk": "Pearl.hk",
+    "PickleballNow.in": "Pickleball.Now.in",
+    "RepublicTV.in": "Republic.TV.in",
+    "SonyEntertainmentTelevision.in": "SET.HD.in",
+    "TLC.in": "TLC.HD.English.in",
+    "TOIGlobal.in": "TOI.Global.in",
+    "Travelxp.in": "Travelxp.HD.in",
+    "WION.in": "Wion.in",
+    "ZooMoo.sg": "ZooMoo.us2"
   },
   "custom_channels": [
     {
@@ -700,6 +794,19 @@
       "logo": "https://i.imgur.com/B1qVjQN.png",
       "user_agent": "",
       "referrer": ""
+    },
+    {
+      "id": "FailArmy.us",
+      "name": "FailArmy",
+      "country": "US",
+      "country_label": "US",
+      "category": "Movies & Entertainment",
+      "group": "US | Movies & Entertainment",
+      "url": "https://failarmy-international-gb.samsung.wurl.tv/playlist.m3u8",
+      "epg_id": null,
+      "logo": "https://i.imgur.com/fK9e7R4.png",
+      "user_agent": "",
+      "referrer": ""
     }
   ],
   "stream_overrides": {
@@ -726,7 +833,9 @@
     "TrueCrime.uk": "https://b6cca454.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9UcnVlQ3JpbWVVS2Zyb21DQlNSZWFsaXR5X0hMUw/playlist.m3u8",
     "UniMas.us": "http://168.228.44.241:9997/play/a09e/index.m3u8",
     "UniversalCrime.us": "https://xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com/live/master.m3u8",
-    "FightNetwork.ca": "https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8"
+    "FightNetwork.ca": "https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8",
+    "NHKWorldJapan.jp": "https://cdn.pishow.tv/ott/live/455/master.m3u8",
+    "Travelxp.in": "http://88.212.7.14/live/travel_xp_4k/index.m3u8"
   },
   "english_eu_countries": [
     "IE",
@@ -756,5 +865,18 @@
     "EE",
     "LV",
     "LT"
+  ],
+  "english_asia_countries": [
+    "IN",
+    "SG",
+    "HK",
+    "JP",
+    "KR",
+    "CN",
+    "PK"
+  ],
+  "skip_stream_substrings": [
+    "pluto.tv",
+    "jmp2.uk/plu-"
   ]
 }

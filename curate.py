@@ -376,7 +376,11 @@ def main() -> int:
 
     # Feeds API provides language codes per channel if needed
     langs_by_channel: dict[str, set[str]] = defaultdict(set)
-    need_feeds = bool(cfg.get("include_albanian_language_anywhere") or cfg.get("english_eu_countries"))
+    need_feeds = bool(
+        cfg.get("include_albanian_language_anywhere")
+        or cfg.get("english_eu_countries")
+        or cfg.get("english_asia_countries")
+    )
     if need_feeds and api.get("feeds"):
         try:
             raw_feeds = load_json_url(api["feeds"], cache_dir, ttl_hours, refresh=args.refresh)
@@ -391,11 +395,15 @@ def main() -> int:
     print(f"  Loaded {len(raw_channels):,} channels and {len(raw_streams):,} streams.")
 
     # Index best stream per channel
+    skip_stream_substrings = [s.lower() for s in cfg.get("skip_stream_substrings", ["pluto.tv", "jmp2.uk/plu-"])]
     streams_by_channel: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for st in raw_streams:
         cid = st.get("channel")
         url = st.get("url")
         if not cid or not url:
+            continue
+        url_l = url.lower()
+        if any(sub in url_l for sub in skip_stream_substrings):
             continue
         status = (st.get("status") or "").lower()
         if status in ("error", "timeout", "offline", "blocked"):
@@ -414,6 +422,7 @@ def main() -> int:
 
     target_countries = set(cfg["countries"])
     english_eu_countries = set(cfg.get("english_eu_countries", []))
+    english_asia_countries = set(cfg.get("english_asia_countries", []))
     country_labels = cfg.get("country_labels", {})
     include_ids = set(cfg.get("include_channel_ids", []))
     exclude_ids = set(cfg.get("exclude_channel_ids", []))
@@ -437,11 +446,16 @@ def main() -> int:
         ch_langs = langs_by_channel.get(cid, set())
         is_sq_lang = include_sq and bool(ch_langs & {"sqi", "alb", "sq"})
         name = ch.get("name") or cid
-        is_english_eu = (
-            country in english_eu_countries
-            and (country == "IE" or bool(ch_langs & {"eng", "en"}) or "english" in name.lower())
-        )
-        if cid not in include_ids and country not in target_countries and not is_sq_lang and not is_english_eu:
+        is_eng_lang = bool(ch_langs & {"eng", "en"}) or "english" in name.lower()
+        is_english_eu = country in english_eu_countries and (country == "IE" or is_eng_lang)
+        is_english_asia = country in english_asia_countries and is_eng_lang
+        if (
+            cid not in include_ids
+            and country not in target_countries
+            and not is_sq_lang
+            and not is_english_eu
+            and not is_english_asia
+        ):
             continue
 
         if cid not in include_ids and any(pat.search(name) for pat in exclude_patterns):
@@ -461,6 +475,8 @@ def main() -> int:
             effective_country = country
         elif is_english_eu:
             effective_country = "EU"
+        elif is_english_asia:
+            effective_country = "IN" if country == "IN" else "ASIA"
         elif is_sq_lang:
             effective_country = "AL"
         else:
@@ -523,6 +539,7 @@ def main() -> int:
             "referrer": custom.get("referrer", ""),
             "all_streams": [{"url": custom["url"]}],
             "epg_id": custom.get("epg_id"),
+            "is_custom": True,
         })
 
     print(f"  Matched {len(candidates):,} candidate channels before EPG/liveness curation.")
@@ -551,9 +568,9 @@ def main() -> int:
             if not ch["logo"] and ch["epg_id"] and ch["epg_id"] in epg_index["meta"]:
                 ch["logo"] = epg_index["meta"][ch["epg_id"]].get("icon", "")
 
-    # Optional: filter to only channels with EPG
+    # Optional: filter to only channels with EPG (always keep explicit custom_channels)
     if cfg.get("only_with_epg") and not args.skip_epg:
-        candidates = [c for c in candidates if c.get("epg_id")]
+        candidates = [c for c in candidates if c.get("epg_id") or c.get("is_custom")]
 
     # Group, sort (prefer EPG match + higher quality + alphabetical), and cap per group
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -581,6 +598,7 @@ def main() -> int:
         items = grouped[group_name]
         items.sort(
             key=lambda x: (
+                0 if x.get("is_custom") else 1,
                 0 if (prefer_epg and x.get("epg_id")) else 1,
                 -x["quality_rank"],
                 x["name"].lower(),
