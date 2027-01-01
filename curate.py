@@ -452,12 +452,36 @@ def main() -> int:
     english_eu_countries = set(cfg.get("english_eu_countries", []))
     english_asia_countries = set(cfg.get("english_asia_countries", []))
     country_labels = cfg.get("country_labels", {})
+    regional_folders: dict[str, str] = cfg.get("regional_folders", {})
+    group_mode = cfg.get("group_mode", "region_category")
     include_ids = set(cfg.get("include_channel_ids", []))
     exclude_ids = set(cfg.get("exclude_channel_ids", []))
     stream_overrides: dict[str, str] = cfg.get("stream_overrides", {})
     exclude_patterns = [re.compile(p, re.IGNORECASE) for p in cfg.get("exclude_name_patterns", [])]
     exclude_nsfw = bool(cfg.get("exclude_nsfw", True))
     include_sq = bool(cfg.get("include_albanian_language_anywhere", False))
+
+    crime_re = re.compile(r"\b(crime|murder|forensic|court\s*tv|law\s*&?\s*crime|mystery|first\s*48|detective|cops|cold\s*case|unsolved|true\s*crime)\b", re.IGNORECASE)
+    comedy_re = re.compile(r"\b(comedy|sitcom|laugh|failarmy|game\s*show|supermarket\s*sweep|family\s*feud|carol\s*burnett|rifftrax|mst3k|funny|humor)\b", re.IGNORECASE)
+
+    def resolve_group(eff_country: str, c_label: str, cat_name: str, ch_name: str) -> str:
+        # Refine generic entertainment into Crime & Mystery or Comedy & Game Shows when name clearly indicates it
+        refined_cat = cat_name
+        if refined_cat in ("Drama & Entertainment", "Movies & Entertainment", "Movies"):
+            if crime_re.search(ch_name):
+                refined_cat = "Crime & Mystery"
+            elif comedy_re.search(ch_name):
+                refined_cat = "Comedy & Game Shows"
+        if group_mode == "topic_first":
+            if eff_country in regional_folders:
+                return regional_folders[eff_country]
+            if c_label in regional_folders:
+                return regional_folders[c_label]
+            return refined_cat
+        return cfg.get("group_format", "{country} | {category}").format(
+            country=c_label,
+            category=refined_cat,
+        )
 
     print("2) Filtering channels by country & category...")
     candidates: list[dict[str, Any]] = []
@@ -519,10 +543,7 @@ def main() -> int:
                 continue
 
         country_label = country_labels.get(effective_country, effective_country or "INT")
-        group_title = cfg.get("group_format", "{country} | {category}").format(
-            country=country_label,
-            category=matched_curated_cat,
-        )
+        group_title = resolve_group(effective_country, country_label, matched_curated_cat, name)
 
         channel_streams = list(streams_by_channel[cid])
         if cid in stream_overrides:
@@ -607,10 +628,7 @@ def main() -> int:
             if dedup_key in existing_keys:
                 continue
             existing_keys.add(dedup_key)
-            group_title = cfg.get("group_format", "{country} | {category}").format(
-                country=src_label,
-                category=mapped_cat,
-            )
+            group_title = resolve_group(src_country, src_label, mapped_cat, name)
             candidates.append({
                 "id": e["tvg_id"] or f"{normalize_name(src_name)}_{normalize_name(name)}",
                 "name": name,
@@ -672,7 +690,8 @@ def main() -> int:
     prefer_epg = bool(cfg.get("prefer_with_epg", True))
     max_per_group = int(cfg.get("max_channels_per_group", 0) or 0)
 
-    # Order groups cleanly: region order -> category order
+    # Order groups cleanly: explicit group_order if set, else region order -> category order
+    explicit_group_order: list[str] = list(cfg.get("group_order") or [])
     country_order = list(cfg.get("region_order") or [])
     if not country_order:
         for c in list(cfg["countries"]) + list(country_labels.values()):
@@ -681,6 +700,9 @@ def main() -> int:
                 country_order.append(lbl)
 
     def group_sort_key(group_name: str) -> tuple[int, int, str]:
+        if explicit_group_order:
+            idx = explicit_group_order.index(group_name) if group_name in explicit_group_order else 999
+            return (idx, 0, group_name)
         parts = [p.strip() for p in group_name.split("|", 1)]
         c_idx = country_order.index(parts[0]) if parts[0] in country_order else 999
         cat_idx = cat_priority.index(parts[1]) if len(parts) > 1 and parts[1] in cat_priority else 999
