@@ -580,12 +580,13 @@ def main() -> int:
     prefer_epg = bool(cfg.get("prefer_with_epg", True))
     max_per_group = int(cfg.get("max_channels_per_group", 0) or 0)
 
-    # Order groups cleanly: country order -> category order
-    country_order = []
-    for c in cfg["countries"]:
-        lbl = country_labels.get(c, c)
-        if lbl not in country_order:
-            country_order.append(lbl)
+    # Order groups cleanly: region order -> category order
+    country_order = list(cfg.get("region_order") or [])
+    if not country_order:
+        for c in list(cfg["countries"]) + list(country_labels.values()):
+            lbl = country_labels.get(c, c)
+            if lbl not in country_order:
+                country_order.append(lbl)
 
     def group_sort_key(group_name: str) -> tuple[int, int, str]:
         parts = [p.strip() for p in group_name.split("|", 1)]

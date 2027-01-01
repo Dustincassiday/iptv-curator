@@ -6,6 +6,15 @@
     "AL",
     "XK"
   ],
+  "region_order": [
+    "US",
+    "CA",
+    "UK",
+    "EU",
+    "AL",
+    "IN",
+    "ASIA"
+  ],
   "country_labels": {
     "US": "US",
     "CA": "CA",
