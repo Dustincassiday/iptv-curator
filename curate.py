@@ -82,8 +82,8 @@ def parse_m3u_entries(path: Path) -> list[dict[str, str]]:
                 m_name = re.search(r'tvg-name="([^"]*)"', line)
                 m_logo = re.search(r'tvg-logo="([^"]*)"', line)
                 m_grp = re.search(r'group-title="([^"]*)"', line)
-                m_disp = re.search(r",(.*)$", line)
-                name = (m_disp.group(1) if m_disp else "").strip() or (m_name.group(1) if m_name else "").strip()
+                m_disp = line.rsplit(",", 1)[1] if "," in line else ""
+                name = m_disp.strip() or (m_name.group(1) if m_name else "").strip()
                 # Strip Free-TV status symbols like Ⓢ Ⓣ Ⓨ
                 name = re.sub(r"\s*[ⓈⓉⓎⓍ]+\s*$", "", name).strip()
                 cur = {
@@ -472,6 +472,9 @@ def main() -> int:
 
         country = ch.get("country") or ""
         ch_langs = langs_by_channel.get(cid, set())
+        # Skip Spanish-only feeds in US/CA/UK
+        if country in ("US", "CA", "UK") and ch_langs and not (ch_langs & {"eng", "en"}) and bool(ch_langs & {"spa", "es"}):
+            continue
         is_sq_lang = include_sq and bool(ch_langs & {"sqi", "alb", "sq"})
         name = ch.get("name") or cid
         is_eng_lang = bool(ch_langs & {"eng", "en"}) or "english" in name.lower()
