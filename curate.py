@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
-USER_AGENT = "IPTV-Curator/1.0 (+https://github.com/iptv-org/iptv)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 
 # ---------------------------------------------------------------------------
@@ -149,7 +149,7 @@ def check_stream_alive(stream: dict[str, Any], timeout: float = 5.0) -> bool:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return 200 <= resp.status < 400
         except urllib.error.HTTPError as e:
-            if method == "HEAD" and e.code in (403, 405, 501):
+            if method == "HEAD" and e.code in (400, 403, 404, 405, 501):
                 continue
             return False
         except Exception:
