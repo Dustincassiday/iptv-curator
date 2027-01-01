@@ -376,7 +376,8 @@ def main() -> int:
 
     # Feeds API provides language codes per channel if needed
     langs_by_channel: dict[str, set[str]] = defaultdict(set)
-    if cfg.get("include_albanian_language_anywhere") and api.get("feeds"):
+    need_feeds = bool(cfg.get("include_albanian_language_anywhere") or cfg.get("english_eu_countries"))
+    if need_feeds and api.get("feeds"):
         try:
             raw_feeds = load_json_url(api["feeds"], cache_dir, ttl_hours, refresh=args.refresh)
             for feed in raw_feeds:
@@ -412,6 +413,7 @@ def main() -> int:
             raw_cat_to_curated.setdefault(rc.lower(), curated_cat)
 
     target_countries = set(cfg["countries"])
+    english_eu_countries = set(cfg.get("english_eu_countries", []))
     country_labels = cfg.get("country_labels", {})
     include_ids = set(cfg.get("include_channel_ids", []))
     exclude_ids = set(cfg.get("exclude_channel_ids", []))
@@ -432,11 +434,16 @@ def main() -> int:
             continue
 
         country = ch.get("country") or ""
-        is_sq_lang = include_sq and ("sqi" in langs_by_channel.get(cid, set()) or "alb" in langs_by_channel.get(cid, set()) or "sq" in langs_by_channel.get(cid, set()))
-        if cid not in include_ids and country not in target_countries and not is_sq_lang:
+        ch_langs = langs_by_channel.get(cid, set())
+        is_sq_lang = include_sq and bool(ch_langs & {"sqi", "alb", "sq"})
+        name = ch.get("name") or cid
+        is_english_eu = (
+            country in english_eu_countries
+            and (country == "IE" or bool(ch_langs & {"eng", "en"}) or "english" in name.lower())
+        )
+        if cid not in include_ids and country not in target_countries and not is_sq_lang and not is_english_eu:
             continue
 
-        name = ch.get("name") or cid
         if cid not in include_ids and any(pat.search(name) for pat in exclude_patterns):
             continue
 
@@ -450,7 +457,14 @@ def main() -> int:
                 break
 
         # For Albanian channels (fewer streams overall), allow uncategorized channels into Movies & Entertainment
-        effective_country = country if country in target_countries else ("AL" if is_sq_lang else country)
+        if country in target_countries:
+            effective_country = country
+        elif is_english_eu:
+            effective_country = "EU"
+        elif is_sq_lang:
+            effective_country = "AL"
+        else:
+            effective_country = country
         if not matched_curated_cat:
             if cid in include_ids or effective_country in ("AL", "XK"):
                 matched_curated_cat = "Movies & Entertainment"
