@@ -626,6 +626,7 @@ def main() -> int:
                 "epg_id": None,
                 "is_extra_m3u": True,
                 "allow_without_epg": bool(m3u_src.get("allow_without_epg", False)),
+                "skip_liveness_check": bool(m3u_src.get("skip_liveness_check", False)),
             })
             added_n += 1
         print(f"  [m3u] Added {added_n} unique channels from {src_name}")
@@ -702,6 +703,8 @@ def main() -> int:
         print(f"4) Checking stream liveness for {len(curated)} channels ({args.workers} workers)...")
 
         def probe_channel(ch: dict[str, Any]) -> dict[str, Any] | None:
+            if ch.get("skip_liveness_check"):
+                return ch
             for st in ch["all_streams"][:3]:
                 if check_stream_alive(st):
                     ch["url"] = st["url"]
