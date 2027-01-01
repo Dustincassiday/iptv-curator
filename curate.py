@@ -594,8 +594,9 @@ def main() -> int:
             "is_custom": True,
         })
 
-    # Add channels from any extra M3U sources (e.g. Roku Channel, Free-TV) with deduplication
+    # Add channels from any extra M3U sources (e.g. Roku Channel, Free-TV, Xumo, LocalNow, LG) with deduplication
     existing_keys = {(c["country_label"], normalize_name(c["name"])) for c in candidates}
+    exclude_urls = set(cfg.get("exclude_urls", []))
     for m3u_src in cfg.get("extra_m3u_sources", []):
         src_name = m3u_src.get("name", "ExtraM3U")
         try:
@@ -609,13 +610,16 @@ def main() -> int:
         cat_map = {k.lower(): v for k, v in (m3u_src.get("category_map") or {}).items()}
         skip_grps = {g.lower() for g in (m3u_src.get("skip_groups") or [])}
         default_cat = m3u_src.get("default_category")
+        strip_nums = bool(m3u_src.get("strip_leading_numbers", False))
         skip_url_pats = ("youtube.com", "youtu.be", "twitch.tv")
         added_n = 0
         for e in entries:
+            if e["url"] in exclude_urls:
+                continue
             url_l = e["url"].lower()
             if any(p in url_l for p in skip_url_pats) or any(sub in url_l for sub in skip_stream_substrings):
                 continue
-            name = e["name"]
+            name = re.sub(r"^\d{2,4}\s+", "", e["name"]).strip() if strip_nums else e["name"]
             if not name or any(pat.search(name) for pat in exclude_patterns):
                 continue
             sgrp = e["source_group"].lower()
