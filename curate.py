@@ -415,6 +415,7 @@ def main() -> int:
     country_labels = cfg.get("country_labels", {})
     include_ids = set(cfg.get("include_channel_ids", []))
     exclude_ids = set(cfg.get("exclude_channel_ids", []))
+    stream_overrides: dict[str, str] = cfg.get("stream_overrides", {})
     exclude_patterns = [re.compile(p, re.IGNORECASE) for p in cfg.get("exclude_name_patterns", [])]
     exclude_nsfw = bool(cfg.get("exclude_nsfw", True))
     include_sq = bool(cfg.get("include_albanian_language_anywhere", False))
@@ -462,7 +463,16 @@ def main() -> int:
             category=matched_curated_cat,
         )
 
-        best_stream = streams_by_channel[cid][0]
+        channel_streams = list(streams_by_channel[cid])
+        if cid in stream_overrides:
+            ov_url = stream_overrides[cid]
+            matched = [s for s in channel_streams if s.get("url") == ov_url]
+            if matched:
+                channel_streams = matched + [s for s in channel_streams if s.get("url") != ov_url]
+            else:
+                channel_streams = [{"url": ov_url, "quality": "override"}] + channel_streams
+
+        best_stream = channel_streams[0]
         candidates.append({
             "id": cid,
             "name": name,
@@ -477,7 +487,7 @@ def main() -> int:
             "quality_rank": quality_rank(best_stream),
             "user_agent": best_stream.get("user_agent") or "",
             "referrer": best_stream.get("referrer") or best_stream.get("http_referrer") or "",
-            "all_streams": streams_by_channel[cid],
+            "all_streams": channel_streams,
             "epg_id": None,
         })
 
