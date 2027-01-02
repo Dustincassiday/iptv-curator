@@ -334,7 +334,10 @@
     "\\bjorge ramos\\b",
     "\\bcuando los angeles\\b",
     "\\bel se[\u00f1n]or de los\\b",
-    "\\blos asesinatos\\b"
+    "\\blos asesinatos\\b",
+    "mi miedo",
+    "cine romantico",
+    "cine rom\u00e1ntico"
   ],
   "epg_overrides": {
     "DublinCommunityTelevision.ie": "DCTV.ie",

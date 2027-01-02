@@ -463,10 +463,25 @@ def main() -> int:
 
     crime_re = re.compile(r"\b(crime|murder|forensic|court\s*tv|law\s*&?\s*crime|mystery|first\s*48|detective|cops|cold\s*case|unsolved|true\s*crime)\b", re.IGNORECASE)
     comedy_re = re.compile(r"\b(comedy|sitcom|laugh|failarmy|game\s*show|supermarket\s*sweep|family\s*feud|carol\s*burnett|rifftrax|mst3k|funny|humor)\b", re.IGNORECASE)
+    paranormal_re = re.compile(r"\b(ghost\s*hunters?|ghosts\s*are\s*real|paranormal|mysterious\s*worlds|alien\s*nation|ufo)\b", re.IGNORECASE)
+    tv_series_in_movies_re = re.compile(
+        r"\b(alfred\s*hitchcock|doctor\s*who|dungeons\s*&\s*dragons|lassie|little\s*house|lone\s*ranger|"
+        r"rifleman|virginian|charge!|shout!\s*tv|syfy|paramount\s*network|50\s*cent|ebony\s*tv|"
+        r"made\s*in\s*hollywood|at\s*the\s*movies|tv\s*series)\b",
+        re.IGNORECASE,
+    )
+    kids_re = re.compile(r"\b(kidsflix|kids|cartoon|nick\s*jr|disney\s*jr|pbs\s*kids)\b", re.IGNORECASE)
 
     def resolve_group(eff_country: str, c_label: str, cat_name: str, ch_name: str) -> str:
-        # Refine generic entertainment into Crime & Mystery or Comedy & Game Shows when name clearly indicates it
+        # Refine generic entertainment/movies into accurate mood buckets
         refined_cat = cat_name
+        if refined_cat == "Movies":
+            if kids_re.search(ch_name):
+                refined_cat = "Kids & Family"
+            elif paranormal_re.search(ch_name):
+                refined_cat = "Documentaries & Science"
+            elif tv_series_in_movies_re.search(ch_name):
+                refined_cat = "Drama & Entertainment"
         if refined_cat in ("Drama & Entertainment", "Movies & Entertainment", "Movies"):
             if crime_re.search(ch_name):
                 refined_cat = "Crime & Mystery"
